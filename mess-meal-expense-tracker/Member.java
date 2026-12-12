@@ -1,3 +1,4 @@
+// basic info of a mess member
 public class Member {
     private String name;
     private double totalMeals;

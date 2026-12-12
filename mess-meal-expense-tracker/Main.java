@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    // all members will be stored here
     private static ArrayList<Member> members = new ArrayList<>();
     private static Scanner scanner = new Scanner(System.in);
 
@@ -42,6 +43,7 @@ public class Main {
         System.out.println("4. Exit");
     }
 
+    // add a new member
     private static void addMember() {
         System.out.print("Enter member name: ");
         String name = scanner.nextLine().trim();
@@ -60,6 +62,7 @@ public class Main {
         System.out.println(name + " added successfully.");
     }
 
+    // add meals for a member
     private static void addMeals() {
         Member member = askForMember();
         if (member == null) {
@@ -76,6 +79,7 @@ public class Main {
         System.out.println("Meals added for " + member.getName() + ".");
     }
 
+    // show the member list
     private static void showMembers() {
         if (members.isEmpty()) {
             System.out.println("No members added yet.");
@@ -106,6 +110,7 @@ public class Main {
         return member;
     }
 
+    // find a member by name
     private static Member findMember(String name) {
         for (Member member : members) {
             if (member.getName().equalsIgnoreCase(name)) {
