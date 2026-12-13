@@ -9,6 +9,8 @@ It was built while learning Java fundamentals and OOP, based on a real problem: 
 - Add members
 - Add meals for a member
 - Show all members with their total meals
+- Add bazar expense paid by a member
+- Show summary with meal rate and each member's balance
 
 ## Concepts used
 

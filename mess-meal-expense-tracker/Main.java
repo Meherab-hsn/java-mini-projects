@@ -27,6 +27,9 @@ public class Main {
                     addBazar();
                     break;
                 case 5:
+                    showSummary();
+                    break;
+                case 6:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -44,7 +47,8 @@ public class Main {
         System.out.println("2. Add meals");
         System.out.println("3. Show members");
         System.out.println("4. Add bazar expense");
-        System.out.println("5. Exit");
+        System.out.println("5. Show summary");
+        System.out.println("6. Exit");
     }
 
     // add a new member
@@ -92,8 +96,8 @@ public class Main {
 
         System.out.println("\n--- Members ---");
         for (Member member : members) {
-            System.out.printf("%s | Meals: %.1f | Paid: %.2f%n",
-                    member.getName(), member.getTotalMeals(), member.getTotalPaid());
+            System.out.printf("%s | Meals: %.1f%n",
+                    member.getName(), member.getTotalMeals());
         }
     }
 
@@ -112,6 +116,40 @@ public class Main {
 
         member.addPayment(amount);
         System.out.println("Bazar added for " + member.getName() + ".");
+    }
+
+    // meal rate and balance of everyone
+    private static void showSummary() {
+        if (members.isEmpty()) {
+            System.out.println("No members added yet.");
+            return;
+        }
+
+        double totalMeals = 0;
+        double totalBazar = 0;
+        for (Member member : members) {
+            totalMeals += member.getTotalMeals();
+            totalBazar += member.getTotalPaid();
+        }
+
+        if (totalMeals == 0) {
+            System.out.println("Add some meals first.");
+            return;
+        }
+
+        double mealRate = totalBazar / totalMeals;
+
+        System.out.println("\n--- Summary ---");
+        System.out.printf("Total bazar: %.2f%n", totalBazar);
+        System.out.printf("Total meals: %.1f%n", totalMeals);
+        System.out.printf("Meal rate: %.2f%n", mealRate);
+
+        for (Member member : members) {
+            double cost = member.getTotalMeals() * mealRate;
+            double balance = member.getTotalPaid() - cost;
+            System.out.printf("%s | Paid: %.2f | Cost: %.2f | Balance: %.2f%n",
+                    member.getName(), member.getTotalPaid(), cost, balance);
+        }
     }
 
     private static Member askForMember() {
