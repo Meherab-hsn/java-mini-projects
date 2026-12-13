@@ -24,6 +24,9 @@ public class Main {
                     showMembers();
                     break;
                 case 4:
+                    addBazar();
+                    break;
+                case 5:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -40,7 +43,8 @@ public class Main {
         System.out.println("1. Add member");
         System.out.println("2. Add meals");
         System.out.println("3. Show members");
-        System.out.println("4. Exit");
+        System.out.println("4. Add bazar expense");
+        System.out.println("5. Exit");
     }
 
     // add a new member
@@ -88,9 +92,26 @@ public class Main {
 
         System.out.println("\n--- Members ---");
         for (Member member : members) {
-            System.out.printf("%s | Meals: %.1f%n",
-                    member.getName(), member.getTotalMeals());
+            System.out.printf("%s | Meals: %.1f | Paid: %.2f%n",
+                    member.getName(), member.getTotalMeals(), member.getTotalPaid());
         }
+    }
+
+    // add bazar money paid by a member
+    private static void addBazar() {
+        Member member = askForMember();
+        if (member == null) {
+            return;
+        }
+
+        double amount = readDouble("Enter bazar amount: ");
+        if (amount <= 0) {
+            System.out.println("Amount must be greater than 0.");
+            return;
+        }
+
+        member.addPayment(amount);
+        System.out.println("Bazar added for " + member.getName() + ".");
     }
 
     private static Member askForMember() {
