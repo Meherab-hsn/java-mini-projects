@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -24,6 +26,9 @@ public class Main {
                     showTotal();
                     break;
                 case 4:
+                    showCategorySummary();
+                    break;
+                case 5:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -40,7 +45,8 @@ public class Main {
         System.out.println("1. Add expense");
         System.out.println("2. Show all expenses");
         System.out.println("3. Show total expense");
-        System.out.println("4. Exit");
+        System.out.println("4. Show category summary");
+        System.out.println("5. Exit");
     }
 
     // add a new expense
@@ -88,6 +94,27 @@ public class Main {
         }
 
         System.out.printf("Total expense: %.2f BDT%n", total);
+    }
+
+    // total expense for each category
+    private static void showCategorySummary() {
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses added yet.");
+            return;
+        }
+
+        HashMap<String, Double> categoryTotals = new HashMap<>();
+
+        for (Expense expense : expenses) {
+            String category = expense.getCategory();
+            double currentTotal = categoryTotals.getOrDefault(category, 0.0);
+            categoryTotals.put(category, currentTotal + expense.getAmount());
+        }
+
+        System.out.println("\n--- Category Summary ---");
+        for (Map.Entry<String, Double> entry : categoryTotals.entrySet()) {
+            System.out.printf("%s: %.2f BDT%n", entry.getKey(), entry.getValue());
+        }
     }
 
     private static int readInt(String message) {
