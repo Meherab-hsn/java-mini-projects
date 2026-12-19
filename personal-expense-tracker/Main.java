@@ -1,3 +1,5 @@
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -7,6 +9,7 @@ public class Main {
     // all expenses will be stored here
     private static ArrayList<Expense> expenses = new ArrayList<>();
     private static Scanner scanner = new Scanner(System.in);
+    private static final String FILE_NAME = "expenses.txt";
 
     public static void main(String[] args) {
         boolean running = true;
@@ -67,6 +70,7 @@ public class Main {
         String date = scanner.nextLine().trim();
 
         expenses.add(new Expense(title, category, amount, date));
+        saveExpenses();
         System.out.println("Expense added successfully.");
     }
 
@@ -114,6 +118,22 @@ public class Main {
         System.out.println("\n--- Category Summary ---");
         for (Map.Entry<String, Double> entry : categoryTotals.entrySet()) {
             System.out.printf("%s: %.2f BDT%n", entry.getKey(), entry.getValue());
+        }
+    }
+
+    // save all expenses to a file
+    private static void saveExpenses() {
+        try {
+            FileWriter writer = new FileWriter(FILE_NAME);
+
+            for (Expense expense : expenses) {
+                writer.write(expense.getTitle() + "|" + expense.getCategory()
+                        + "|" + expense.getAmount() + "|" + expense.getDate() + "\n");
+            }
+
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Could not save expenses.");
         }
     }
 
