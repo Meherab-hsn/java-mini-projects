@@ -9,6 +9,8 @@ It was built while learning Java fundamentals and OOP, based on a simple real pr
 - Add an expense with title, category, amount, and date
 - Show all expenses
 - Show total expense
+- Show category-wise summary
+- Expenses are saved in a file, so data stays after closing the program
 
 ## Concepts used
 

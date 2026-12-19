@@ -1,3 +1,4 @@
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ public class Main {
     private static final String FILE_NAME = "expenses.txt";
 
     public static void main(String[] args) {
+        loadExpenses();
         boolean running = true;
 
         while (running) {
@@ -134,6 +136,28 @@ public class Main {
             writer.close();
         } catch (IOException e) {
             System.out.println("Could not save expenses.");
+        }
+    }
+
+    // load saved expenses when the program starts
+    private static void loadExpenses() {
+        try {
+            File file = new File(FILE_NAME);
+            if (!file.exists()) {
+                return;
+            }
+
+            Scanner fileScanner = new Scanner(file);
+            while (fileScanner.hasNextLine()) {
+                String[] parts = fileScanner.nextLine().split("\\|");
+                if (parts.length == 4) {
+                    expenses.add(new Expense(parts[0], parts[1],
+                            Double.parseDouble(parts[2]), parts[3]));
+                }
+            }
+            fileScanner.close();
+        } catch (IOException e) {
+            System.out.println("Could not load expenses.");
         }
     }
 
