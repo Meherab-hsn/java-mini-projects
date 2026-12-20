@@ -14,3 +14,4 @@ Each project is kept simple and focused on a few concepts, with its own README e
 ## How to run a project
 
 Open a project folder and follow the instructions in its README.
+| [My Bookshelf — Book Lending Tracker](book-lending-tracker/) | OOP, `ArrayList`, searching, sorting |
