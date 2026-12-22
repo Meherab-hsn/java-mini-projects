@@ -20,6 +20,9 @@ public class Main {
                     showBooks();
                     break;
                 case 3:
+                    searchBooks();
+                    break;
+                case 4:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -33,7 +36,8 @@ public class Main {
         System.out.println("\n--- My Bookshelf ---");
         System.out.println("1. Add a book");
         System.out.println("2. Show all books");
-        System.out.println("3. Exit");
+        System.out.println("3. Search by title or author");
+        System.out.println("4. Exit");
     }
 
     // add a new book to my shelf
@@ -63,6 +67,33 @@ public class Main {
                     : "With " + book.getBorrower() + " (due " + book.getDueDate() + ")";
             System.out.println((i + 1) + ". " + book.getTitle()
                     + " by " + book.getAuthor() + " - " + status);
+        }
+    }
+
+    // search by title or author, case does not matter
+    private static void searchBooks() {
+        if (books.isEmpty()) {
+            System.out.println("Your shelf is empty. Add a book first.");
+            return;
+        }
+
+        System.out.print("Search title or author: ");
+        String keyword = scanner.nextLine().toLowerCase();
+
+        boolean found = false;
+        for (Book book : books) {
+            if (book.getTitle().toLowerCase().contains(keyword)
+                    || book.getAuthor().toLowerCase().contains(keyword)) {
+                String status = book.isAvailable()
+                        ? "Available"
+                        : "With " + book.getBorrower() + " (due " + book.getDueDate() + ")";
+                System.out.println(book.getTitle() + " by " + book.getAuthor() + " - " + status);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No book found for: " + keyword);
         }
     }
 
