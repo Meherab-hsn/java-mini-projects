@@ -23,6 +23,12 @@ public class Main {
                     searchBooks();
                     break;
                 case 4:
+                    lendBook();
+                    break;
+                case 5:
+                    returnBook();
+                    break;
+                case 6:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -37,7 +43,9 @@ public class Main {
         System.out.println("1. Add a book");
         System.out.println("2. Show all books");
         System.out.println("3. Search by title or author");
-        System.out.println("4. Exit");
+        System.out.println("4. Lend a book");
+        System.out.println("5. Return a book");
+        System.out.println("6. Exit");
     }
 
     // add a new book to my shelf
@@ -95,6 +103,58 @@ public class Main {
         if (!found) {
             System.out.println("No book found for: " + keyword);
         }
+    }
+
+    // lend a book to a friend with a due date
+    private static void lendBook() {
+        showBooks();
+        if (books.isEmpty()) {
+            return;
+        }
+
+        int number = readInt("Which book number? ");
+        if (number < 1 || number > books.size()) {
+            System.out.println("Invalid book number.");
+            return;
+        }
+
+        Book book = books.get(number - 1);
+        if (!book.isAvailable()) {
+            System.out.println("This book is already with " + book.getBorrower() + ".");
+            return;
+        }
+
+        System.out.print("Borrower name: ");
+        String borrower = scanner.nextLine();
+
+        System.out.print("Due date (yyyy-mm-dd): ");
+        String dueDate = scanner.nextLine();
+
+        book.lendTo(borrower, dueDate);
+        System.out.println(book.getTitle() + " lent to " + borrower + ".");
+    }
+
+    // take a book back from a friend
+    private static void returnBook() {
+        showBooks();
+        if (books.isEmpty()) {
+            return;
+        }
+
+        int number = readInt("Which book number? ");
+        if (number < 1 || number > books.size()) {
+            System.out.println("Invalid book number.");
+            return;
+        }
+
+        Book book = books.get(number - 1);
+        if (book.isAvailable()) {
+            System.out.println("This book is already on your shelf.");
+            return;
+        }
+
+        book.returnBook();
+        System.out.println(book.getTitle() + " is back on your shelf.");
     }
 
     private static int readInt(String message) {
