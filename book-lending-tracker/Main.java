@@ -1,4 +1,6 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 public class Main {
@@ -29,6 +31,12 @@ public class Main {
                     returnBook();
                     break;
                 case 6:
+                    showOverdueBooks();
+                    break;
+                case 7:
+                    sortBooksByTitle();
+                    break;
+                case 8:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -45,7 +53,9 @@ public class Main {
         System.out.println("3. Search by title or author");
         System.out.println("4. Lend a book");
         System.out.println("5. Return a book");
-        System.out.println("6. Exit");
+        System.out.println("6. Show overdue books");
+        System.out.println("7. Sort books by title");
+        System.out.println("8. Exit");
     }
 
     // add a new book to my shelf
@@ -155,6 +165,45 @@ public class Main {
 
         book.returnBook();
         System.out.println(book.getTitle() + " is back on your shelf.");
+    }
+
+    // show books that are past their due date
+    private static void showOverdueBooks() {
+        LocalDate today = LocalDate.now();
+        boolean found = false;
+
+        System.out.println("\n--- Overdue Books ---");
+        for (Book book : books) {
+            if (book.isAvailable()) {
+                continue;
+            }
+            try {
+                LocalDate dueDate = LocalDate.parse(book.getDueDate());
+                if (dueDate.isBefore(today)) {
+                    System.out.println(book.getTitle() + " by " + book.getAuthor()
+                            + " - with " + book.getBorrower() + " (due " + dueDate + ")");
+                    found = true;
+                }
+            } catch (Exception e) {
+                // skip books with an invalid due date
+            }
+        }
+
+        if (!found) {
+            System.out.println("No overdue books. Nice!");
+        }
+    }
+
+    // sort the shelf by title, then show it
+    private static void sortBooksByTitle() {
+        if (books.isEmpty()) {
+            System.out.println("Your shelf is empty. Add a book first.");
+            return;
+        }
+
+        books.sort(Comparator.comparing(Book::getTitle, String.CASE_INSENSITIVE_ORDER));
+        System.out.println("Books sorted by title.");
+        showBooks();
     }
 
     private static int readInt(String message) {
