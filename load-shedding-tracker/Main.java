@@ -58,13 +58,19 @@ public class Main {
             return;
         }
 
-        System.out.println("\nDate | Power went | Power back");
+        System.out.println("\nDate | Power went | Power back | Duration");
         for (int i = 0; i < outages.size(); i++) {
             Outage outage = outages.get(i);
             System.out.println((i + 1) + ". " + outage.getDate()
                     + " | " + outage.getStartTime()
-                    + " | " + outage.getEndTime());
+                    + " | " + outage.getEndTime()
+                    + " | " + formatDuration(outage.getDurationMinutes()));
         }
+    }
+
+    // show minutes as hours and minutes, like 1h 30m
+    private static String formatDuration(long minutes) {
+        return (minutes / 60) + "h " + (minutes % 60) + "m";
     }
 
     private static int readInt(String message) {
