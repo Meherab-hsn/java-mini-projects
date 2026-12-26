@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -20,6 +22,12 @@ public class Main {
                     showOutages();
                     break;
                 case 3:
+                    showDailyTotal();
+                    break;
+                case 4:
+                    showWeeklyTotal();
+                    break;
+                case 5:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -33,7 +41,9 @@ public class Main {
         System.out.println("\n--- Load Shedding Tracker ---");
         System.out.println("1. Add an outage");
         System.out.println("2. Show all outages");
-        System.out.println("3. Exit");
+        System.out.println("3. Daily total");
+        System.out.println("4. Weekly total");
+        System.out.println("5. Exit");
     }
 
     // add one load shedding record
@@ -65,6 +75,43 @@ public class Main {
                     + " | " + outage.getStartTime()
                     + " | " + outage.getEndTime()
                     + " | " + formatDuration(outage.getDurationMinutes()));
+        }
+    }
+
+    // total load shedding on one day
+    private static void showDailyTotal() {
+        System.out.print("Date (yyyy-mm-dd): ");
+        String date = scanner.nextLine();
+
+        long totalMinutes = 0;
+        for (Outage outage : outages) {
+            if (outage.getDate().equals(date)) {
+                totalMinutes += outage.getDurationMinutes();
+            }
+        }
+        System.out.println("Total on " + date + ": " + formatDuration(totalMinutes));
+    }
+
+    // total load shedding in the 7 days from a start date
+    private static void showWeeklyTotal() {
+        System.out.print("Week start date (yyyy-mm-dd): ");
+        String input = scanner.nextLine();
+
+        try {
+            LocalDate start = LocalDate.parse(input);
+            LocalDate end = start.plusDays(7);
+
+            long totalMinutes = 0;
+            for (Outage outage : outages) {
+                LocalDate date = LocalDate.parse(outage.getDate());
+                if (!date.isBefore(start) && date.isBefore(end)) {
+                    totalMinutes += outage.getDurationMinutes();
+                }
+            }
+            System.out.println("Total from " + start + " to " + end.minusDays(1)
+                    + ": " + formatDuration(totalMinutes));
+        } catch (DateTimeParseException e) {
+            System.out.println("Please use yyyy-mm-dd format.");
         }
     }
 
