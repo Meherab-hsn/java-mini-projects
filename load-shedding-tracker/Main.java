@@ -28,6 +28,9 @@ public class Main {
                     showWeeklyTotal();
                     break;
                 case 5:
+                    showWorstDay();
+                    break;
+                case 6:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -43,7 +46,8 @@ public class Main {
         System.out.println("2. Show all outages");
         System.out.println("3. Daily total");
         System.out.println("4. Weekly total");
-        System.out.println("5. Exit");
+        System.out.println("5. Worst day");
+        System.out.println("6. Exit");
     }
 
     // add one load shedding record
@@ -113,6 +117,42 @@ public class Main {
         } catch (DateTimeParseException e) {
             System.out.println("Please use yyyy-mm-dd format.");
         }
+    }
+
+    // the day with the most load shedding in total
+    private static void showWorstDay() {
+        if (outages.isEmpty()) {
+            System.out.println("No outage recorded yet.");
+            return;
+        }
+
+        String worstDate = "";
+        long worstMinutes = -1;
+        int worstCount = 0;
+
+        for (Outage outage : outages) {
+            String date = outage.getDate();
+            long totalMinutes = 0;
+            int count = 0;
+
+            // add up every outage on this date
+            for (Outage other : outages) {
+                if (other.getDate().equals(date)) {
+                    totalMinutes += other.getDurationMinutes();
+                    count++;
+                }
+            }
+
+            if (totalMinutes > worstMinutes) {
+                worstDate = date;
+                worstMinutes = totalMinutes;
+                worstCount = count;
+            }
+        }
+
+        System.out.println("Worst day: " + worstDate);
+        System.out.println("Total load shedding: " + formatDuration(worstMinutes));
+        System.out.println("Outages that day: " + worstCount);
     }
 
     // show minutes as hours and minutes, like 1h 30m

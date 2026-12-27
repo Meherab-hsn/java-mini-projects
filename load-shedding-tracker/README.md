@@ -5,7 +5,10 @@ A small Java console project to log load shedding in my area — when the power 
 ## Features
 
 - Add an outage with date, power-gone time, and power-back time
-- Show all recorded outages
+- Show all recorded outages with how long each one lasted
+- Daily total load shedding for a date
+- Weekly total load shedding for 7 days from a start date
+- Worst day summary — the date with the most load shedding in total
 
 ## Concepts used
 
@@ -14,6 +17,7 @@ A small Java console project to log load shedding in my area — when the power 
 - `ArrayList`
 - Loops and conditionals
 - Menu-driven input
+- `java.time.LocalDate`, `LocalTime`, and `Duration` for date and time calculation
 
 ## How to run
 
