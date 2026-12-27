@@ -12,6 +12,7 @@ Each project is kept simple and focused on a few concepts, with its own README e
 | [Personal Expense Tracker](personal-expense-tracker/) | Classes and objects, encapsulation, `ArrayList`, loops, conditions, methods, menu-driven input |
 | [My Bookshelf — Book Lending Tracker](book-lending-tracker/) | OOP, `ArrayList`, searching, sorting, `java.time.LocalDate` |
 | [Load Shedding Tracker](load-shedding-tracker/) | OOP, `ArrayList`, date-time calculation |
+| [CT & Assignment Countdown Tracker](ct-countdown-tracker/) | OOP, `ArrayList`, `java.time.LocalDate`, sorting |
 
 ## How to run a project
 
