@@ -1,9 +1,12 @@
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
 public class Deadline {
     private String title;
     private String type;
-    private String date;
+    private LocalDate date;
 
-    public Deadline(String title, String type, String date) {
+    public Deadline(String title, String type, LocalDate date) {
         this.title = title;
         this.type = type;
         this.date = date;
@@ -17,7 +20,12 @@ public class Deadline {
         return type;
     }
 
-    public String getDate() {
+    public LocalDate getDate() {
         return date;
+    }
+
+    // days from today until the deadline
+    public long daysLeft() {
+        return ChronoUnit.DAYS.between(LocalDate.now(), date);
     }
 }

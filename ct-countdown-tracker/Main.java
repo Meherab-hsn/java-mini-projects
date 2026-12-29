@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -45,10 +47,15 @@ public class Main {
         String type = scanner.nextLine();
 
         System.out.print("Date (yyyy-mm-dd): ");
-        String date = scanner.nextLine();
+        String dateText = scanner.nextLine();
 
-        deadlines.add(new Deadline(title, type, date));
-        System.out.println("Deadline added: " + title);
+        try {
+            LocalDate date = LocalDate.parse(dateText);
+            deadlines.add(new Deadline(title, type, date));
+            System.out.println("Deadline added: " + title);
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date. Use yyyy-mm-dd.");
+        }
     }
 
     // show every deadline I saved
@@ -58,12 +65,26 @@ public class Main {
             return;
         }
 
-        System.out.println("\nTitle | Type | Date");
+        System.out.println("\nTitle | Type | Date | Days left");
         for (int i = 0; i < deadlines.size(); i++) {
             Deadline deadline = deadlines.get(i);
+            long daysLeft = deadline.daysLeft();
+
+            String daysText;
+            if (daysLeft > 1) {
+                daysText = daysLeft + " days left";
+            } else if (daysLeft == 1) {
+                daysText = "1 day left";
+            } else if (daysLeft == 0) {
+                daysText = "today";
+            } else {
+                daysText = Math.abs(daysLeft) + " days ago";
+            }
+
             System.out.println((i + 1) + ". " + deadline.getTitle()
                     + " | " + deadline.getType()
-                    + " | " + deadline.getDate());
+                    + " | " + deadline.getDate()
+                    + " | " + daysText);
         }
     }
 
