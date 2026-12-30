@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 public class Main {
@@ -64,6 +65,9 @@ public class Main {
             System.out.println("No deadline saved yet.");
             return;
         }
+
+        // nearest deadline first
+        deadlines.sort(Comparator.comparing(Deadline::getDate));
 
         System.out.println("\nTitle | Type | Date | Days left");
         for (int i = 0; i < deadlines.size(); i++) {
