@@ -5,6 +5,7 @@ public class Deadline {
     private String title;
     private String type;
     private LocalDate date;
+    private boolean done;
 
     public Deadline(String title, String type, LocalDate date) {
         this.title = title;
@@ -22,6 +23,14 @@ public class Deadline {
 
     public LocalDate getDate() {
         return date;
+    }
+
+    public boolean isDone() {
+        return done;
+    }
+
+    public void markDone() {
+        done = true;
     }
 
     // days from today until the deadline

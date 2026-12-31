@@ -23,6 +23,9 @@ public class Main {
                     showDeadlines();
                     break;
                 case 3:
+                    markDone();
+                    break;
+                case 4:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -36,7 +39,8 @@ public class Main {
         System.out.println("\n--- CT & Assignment Countdown ---");
         System.out.println("1. Add a deadline");
         System.out.println("2. Show all deadlines");
-        System.out.println("3. Exit");
+        System.out.println("3. Mark a deadline as done");
+        System.out.println("4. Exit");
     }
 
     // add one CT, assignment or lab deadline
@@ -86,16 +90,37 @@ public class Main {
             }
 
             // warn when a deadline is very close
+            String status = deadline.isDone() ? " [done]" : "";
             String warning = "";
-            if (daysLeft >= 0 && daysLeft <= 2) {
+            if (!deadline.isDone() && daysLeft >= 0 && daysLeft <= 2) {
                 warning = "  <-- urgent, start now!";
             }
 
             System.out.println((i + 1) + ". " + deadline.getTitle()
                     + " | " + deadline.getType()
                     + " | " + deadline.getDate()
-                    + " | " + daysText + warning);
+                    + " | " + daysText + status + warning);
         }
+    }
+
+    // mark one deadline as done by its number in the list
+    private static void markDone() {
+        if (deadlines.isEmpty()) {
+            System.out.println("No deadline saved yet.");
+            return;
+        }
+
+        showDeadlines();
+        int number = readInt("Enter deadline number: ");
+
+        if (number < 1 || number > deadlines.size()) {
+            System.out.println("Invalid number.");
+            return;
+        }
+
+        Deadline deadline = deadlines.get(number - 1);
+        deadline.markDone();
+        System.out.println("Marked as done: " + deadline.getTitle());
     }
 
     private static int readInt(String message) {
