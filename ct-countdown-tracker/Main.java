@@ -85,10 +85,16 @@ public class Main {
                 daysText = Math.abs(daysLeft) + " days ago";
             }
 
+            // warn when a deadline is very close
+            String warning = "";
+            if (daysLeft >= 0 && daysLeft <= 2) {
+                warning = "  <-- urgent, start now!";
+            }
+
             System.out.println((i + 1) + ". " + deadline.getTitle()
                     + " | " + deadline.getType()
                     + " | " + deadline.getDate()
-                    + " | " + daysText);
+                    + " | " + daysText + warning);
         }
     }
 
