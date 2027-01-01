@@ -40,21 +40,42 @@ public class Main {
 
     // log one set from today's workout
     private static void addSet() {
-        System.out.print("Exercise (e.g. Bench Press): ");
-        String exercise = scanner.nextLine();
+        String exercise = readExercise();
+        double weightKg = readPositiveDouble("Weight (kg): ");
+        int reps = readPositiveInt("Reps: ");
+        LocalDate date = readDate();
 
-        double weightKg = readDouble("Weight (kg): ");
-        int reps = readInt("Reps: ");
+        sets.add(new WorkoutSet(exercise, weightKg, reps, date));
+        System.out.println("Set added: " + exercise + " " + weightKg + " kg x " + reps);
+    }
 
-        System.out.print("Date (yyyy-mm-dd): ");
-        String dateText = scanner.nextLine();
+    // exercise name cannot be blank
+    private static String readExercise() {
+        while (true) {
+            System.out.print("Exercise (e.g. Bench Press): ");
+            String exercise = scanner.nextLine().trim();
+            if (!exercise.isEmpty()) {
+                return exercise;
+            }
+            System.out.println("Exercise name cannot be empty.");
+        }
+    }
 
-        try {
-            LocalDate date = LocalDate.parse(dateText);
-            sets.add(new WorkoutSet(exercise, weightKg, reps, date));
-            System.out.println("Set added: " + exercise + " " + weightKg + " kg x " + reps);
-        } catch (DateTimeParseException e) {
-            System.out.println("Invalid date. Use yyyy-mm-dd.");
+    // date must be valid and not in the future
+    private static LocalDate readDate() {
+        while (true) {
+            System.out.print("Date (yyyy-mm-dd): ");
+            String dateText = scanner.nextLine().trim();
+            try {
+                LocalDate date = LocalDate.parse(dateText);
+                if (date.isAfter(LocalDate.now())) {
+                    System.out.println("Date cannot be in the future.");
+                } else {
+                    return date;
+                }
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date. Use yyyy-mm-dd.");
+            }
         }
     }
 
@@ -85,15 +106,31 @@ public class Main {
         }
     }
 
-    private static double readDouble(String message) {
+    // weight must be more than zero
+    private static double readPositiveDouble(String message) {
         while (true) {
             System.out.print(message);
             String input = scanner.nextLine();
             try {
-                return Double.parseDouble(input);
+                double value = Double.parseDouble(input);
+                if (value > 0) {
+                    return value;
+                }
+                System.out.println("Value must be more than 0.");
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a number.");
             }
+        }
+    }
+
+    // reps must be more than zero
+    private static int readPositiveInt(String message) {
+        while (true) {
+            int value = readInt(message);
+            if (value > 0) {
+                return value;
+            }
+            System.out.println("Value must be more than 0.");
         }
     }
 }
