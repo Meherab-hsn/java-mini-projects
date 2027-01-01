@@ -19,6 +19,9 @@ public class Main {
                     addSet();
                     break;
                 case 2:
+                    listSets();
+                    break;
+                case 3:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -31,7 +34,8 @@ public class Main {
     private static void showMenu() {
         System.out.println("\n--- Gym Progressive Overload Tracker ---");
         System.out.println("1. Add a set");
-        System.out.println("2. Exit");
+        System.out.println("2. List all sets");
+        System.out.println("3. Exit");
     }
 
     // log one set from today's workout
@@ -51,6 +55,21 @@ public class Main {
             System.out.println("Set added: " + exercise + " " + weightKg + " kg x " + reps);
         } catch (DateTimeParseException e) {
             System.out.println("Invalid date. Use yyyy-mm-dd.");
+        }
+    }
+
+    // show every logged set in the order it was added
+    private static void listSets() {
+        if (sets.isEmpty()) {
+            System.out.println("No sets logged yet.");
+            return;
+        }
+
+        System.out.println("\nLogged sets:");
+        for (int i = 0; i < sets.size(); i++) {
+            WorkoutSet set = sets.get(i);
+            System.out.println((i + 1) + ". " + set.getDate() + " - " + set.getExercise()
+                    + ": " + set.getWeightKg() + " kg x " + set.getReps());
         }
     }
 
