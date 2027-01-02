@@ -22,6 +22,9 @@ public class Main {
                     listSets();
                     break;
                 case 3:
+                    showBestSets();
+                    break;
+                case 4:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -35,7 +38,8 @@ public class Main {
         System.out.println("\n--- Gym Progressive Overload Tracker ---");
         System.out.println("1. Add a set");
         System.out.println("2. List all sets");
-        System.out.println("3. Exit");
+        System.out.println("3. Best set per exercise");
+        System.out.println("4. Exit");
     }
 
     // log one set from today's workout
@@ -91,6 +95,37 @@ public class Main {
             WorkoutSet set = sets.get(i);
             System.out.println((i + 1) + ". " + set.getDate() + " - " + set.getExercise()
                     + ": " + set.getWeightKg() + " kg x " + set.getReps());
+        }
+    }
+
+    // heaviest set for each exercise, more reps wins a tie
+    private static void showBestSets() {
+        if (sets.isEmpty()) {
+            System.out.println("No sets logged yet.");
+            return;
+        }
+
+        System.out.println("\nBest set per exercise:");
+        ArrayList<String> shown = new ArrayList<>();
+        for (WorkoutSet set : sets) {
+            if (shown.contains(set.getExercise().toLowerCase())) {
+                continue;
+            }
+            shown.add(set.getExercise().toLowerCase());
+
+            WorkoutSet best = set;
+            for (WorkoutSet other : sets) {
+                if (!other.getExercise().equalsIgnoreCase(set.getExercise())) {
+                    continue;
+                }
+                if (other.getWeightKg() > best.getWeightKg()
+                        || (other.getWeightKg() == best.getWeightKg()
+                        && other.getReps() > best.getReps())) {
+                    best = other;
+                }
+            }
+            System.out.println(best.getExercise() + ": " + best.getWeightKg()
+                    + " kg x " + best.getReps() + " (" + best.getDate() + ")");
         }
     }
 
