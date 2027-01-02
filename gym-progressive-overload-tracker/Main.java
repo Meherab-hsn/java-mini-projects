@@ -25,6 +25,9 @@ public class Main {
                     showBestSets();
                     break;
                 case 4:
+                    compareLatest();
+                    break;
+                case 5:
                     running = false;
                     System.out.println("Goodbye!");
                     break;
@@ -39,7 +42,8 @@ public class Main {
         System.out.println("1. Add a set");
         System.out.println("2. List all sets");
         System.out.println("3. Best set per exercise");
-        System.out.println("4. Exit");
+        System.out.println("4. Compare latest vs previous");
+        System.out.println("5. Exit");
     }
 
     // log one set from today's workout
@@ -126,6 +130,50 @@ public class Main {
             }
             System.out.println(best.getExercise() + ": " + best.getWeightKg()
                     + " kg x " + best.getReps() + " (" + best.getDate() + ")");
+        }
+    }
+
+    // latest set of an exercise vs the one before it
+    private static void compareLatest() {
+        if (sets.isEmpty()) {
+            System.out.println("No sets logged yet.");
+            return;
+        }
+
+        String exercise = readExercise();
+        WorkoutSet latest = null;
+        WorkoutSet previous = null;
+        for (WorkoutSet set : sets) {
+            if (set.getExercise().equalsIgnoreCase(exercise)) {
+                previous = latest;
+                latest = set;
+            }
+        }
+
+        if (latest == null) {
+            System.out.println("No sets found for " + exercise + ".");
+            return;
+        }
+        if (previous == null) {
+            System.out.println("Only one set logged for " + exercise + ", nothing to compare yet.");
+            return;
+        }
+
+        System.out.println("\nPrevious: " + previous.getWeightKg() + " kg x "
+                + previous.getReps() + " (" + previous.getDate() + ")");
+        System.out.println("Latest:   " + latest.getWeightKg() + " kg x "
+                + latest.getReps() + " (" + latest.getDate() + ")");
+
+        // heavier weight counts first, then more reps at same weight
+        if (latest.getWeightKg() > previous.getWeightKg()
+                || (latest.getWeightKg() == previous.getWeightKg()
+                && latest.getReps() > previous.getReps())) {
+            System.out.println("Progress: up. Keep going.");
+        } else if (latest.getWeightKg() == previous.getWeightKg()
+                && latest.getReps() == previous.getReps()) {
+            System.out.println("Progress: same as last time.");
+        } else {
+            System.out.println("Progress: down from last time.");
         }
     }
 
